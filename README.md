@@ -27,7 +27,7 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 
 | | iOS | Android |
 |---|---|---|
-| Native SDK | Checkout-IOS **1.0.7** | Checkout-Android **1.0.9** |
+| Native SDK | Checkout-IOS **1.0.8** (Swift Package Manager) or **1.0.7** (CocoaPods) | Checkout-Android **1.0.9** |
 | Minimum OS | iOS 15.0 | API 24 (Android 7.0) |
 | Dependency manager | Swift Package Manager or CocoaPods | Gradle (JitPack) |
 | Flutter | 3.24 or later for Swift Package Manager; any 3.x with CocoaPods | 3.x |
@@ -84,6 +84,8 @@ If Swift Package Manager is off (or you opt a project out with `disable-swift-pa
 ```ruby
 platform :ios, '15.0'
 ```
+
+CocoaPods installs Checkout-IOS 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026. Swift Package Manager gets Checkout-IOS 1.0.8.
 
 > [!TIP]
 > On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. Add the deployment target line to the `post_install` hook of your Podfile (as in [`example/cocoapods_example/ios/Podfile`](example/cocoapods_example/ios/Podfile)):
