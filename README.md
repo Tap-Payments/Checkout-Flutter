@@ -87,7 +87,14 @@ If Swift Package Manager is off (or you opt a project out in `pubspec.yaml` with
 platform :ios, '15.0'
 ```
 
-CocoaPods installs Checkout-IOS 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026. Swift Package Manager gets Checkout-IOS 1.0.8.
+CocoaPods trunk became read-only in December 2026, so new Checkout-IOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). Add it at the top of `ios/Podfile` together with trunk (naming any source turns off the default one):
+
+```ruby
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+```
+
+Then run `pod install --repo-update` in `ios`. With these lines CocoaPods installs Checkout-IOS 1.0.8, as Swift Package Manager does. Without them it installs 1.0.7, the last version on trunk.
 
 > [!TIP]
 > On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. Add the deployment target line to the `post_install` hook of your Podfile (as in [`example/cocoapods_example/ios/Podfile`](example/cocoapods_example/ios/Podfile)):

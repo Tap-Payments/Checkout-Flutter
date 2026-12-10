@@ -1,7 +1,7 @@
 ## 1.0.6 (unreleased)
 
 * iOS, Swift Package Manager: Checkout-IOS 1.0.8, which requires iOS 15 throughout and pins TapCardScannerWebWrapper-iOS 0.0.11. This fixes Xcode's "Target Integrity" error (`requires minimum platform version 15.0`) when archiving.
-* iOS, CocoaPods: stays on Checkout-IOS 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026.
+* iOS, CocoaPods: Checkout-IOS 1.0.8 when the app's `ios/Podfile` lists Tap's spec repo (https://github.com/Tap-Payments/PodSpecs), otherwise 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026.
 
 ## 1.0.5 (2026-10-27)
 

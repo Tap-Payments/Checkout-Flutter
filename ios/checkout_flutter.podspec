@@ -18,7 +18,10 @@ Accept a payment with one or multiple payment methods securely. Powered by Tap P
   s.source_files     = 'checkout_flutter/Sources/checkout_flutter/**/*.swift'
   s.resource_bundles = { 'checkout_flutter_privacy' => ['checkout_flutter/Sources/checkout_flutter/PrivacyInfo.xcprivacy'] }
   s.dependency 'Flutter'
-  s.dependency 'Checkout-IOS', '1.0.7'
+  # CocoaPods trunk became read-only in December 2026 and stops at Checkout-IOS 1.0.7. 1.0.8 is
+  # published to Tap's spec repo (https://github.com/Tap-Payments/PodSpecs): apps whose Podfile lists
+  # that source get 1.0.8, the others keep 1.0.7.
+  s.dependency 'Checkout-IOS', '>= 1.0.7', '<= 1.0.8'
   s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.
