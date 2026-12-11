@@ -30,7 +30,7 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 | Native SDK | Checkout-IOS **1.0.8** (Swift Package Manager) or **1.0.7** (CocoaPods) | Checkout-Android **1.0.9** |
 | Minimum OS | iOS 15.0 | API 24 (Android 7.0) |
 | Dependency manager | Swift Package Manager or CocoaPods | Gradle (JitPack) |
-| Flutter | 3.24 or later for Swift Package Manager; any 3.x with CocoaPods | 3.x |
+| Flutter | 3.29.2 or later, with Swift Package Manager or CocoaPods (the plugin needs Dart 3.7.2, which first shipped with Flutter 3.29.2) | 3.29.2 or later |
 | Xcode | 16.3 or later | |
 | Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator | |
 
