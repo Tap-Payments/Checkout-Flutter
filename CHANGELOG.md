@@ -1,6 +1,6 @@
 ## 1.0.6 (unreleased)
 
-* Requires Flutter 3.35.5 or later: under Xcode 27, older Flutter versions can't build an iOS app, with or without this plugin. With Swift Package Manager, use Flutter 3.47.4 or later (3.35.5 fails with it on).
+* Requires Flutter 3.35.5 or later, with CocoaPods or Swift Package Manager. With Xcode 27, Flutter before 3.44 needs `ARCHS[sdk=iphonesimulator*] = arm64` in `ios/Flutter/Debug.xcconfig` and `Release.xcconfig` for simulator builds (a Flutter bug that also hits apps without plugins); see the README.
 * iOS, Swift Package Manager: Checkout-IOS 1.0.10, which requires iOS 15 throughout and pins TapCardScannerWebWrapper-iOS 0.0.11. This fixes Xcode's "Target Integrity" error (`requires minimum platform version 15.0`) when archiving.
 * iOS, CocoaPods: Checkout-IOS 1.0.10 when the app's `ios/Podfile` lists Tap's spec repo (https://github.com/Tap-Payments/PodSpecs), otherwise 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026.
 * iOS: Xcode 15 or later. Checkout-IOS 1.0.10 declares Swift tools 5.9, so Xcode 16.3 is no longer needed.

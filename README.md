@@ -30,9 +30,9 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 | Native SDK | Checkout-IOS **1.0.10** (Swift Package Manager, or CocoaPods with Tap's spec repo) or **1.0.7** (CocoaPods trunk only) | Checkout-Android **1.0.9** |
 | Minimum OS | iOS 15.0 | API 24 (Android 7.0) |
 | Dependency manager | Swift Package Manager or CocoaPods | Gradle (JitPack) |
-| Flutter | 3.35.5 or later with CocoaPods; 3.47.4 or later with Swift Package Manager (tested). Under Xcode 27, Flutter 3.32.5 can't build any iOS app, and 3.35.5 can't with Swift Package Manager on, with or without plugins. Swift Package Manager is on by default from 3.44. | 3.35.5 or later |
+| Flutter | 3.35.5 or later, with Swift Package Manager or CocoaPods. With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344). Swift Package Manager is on by default from 3.44. | 3.35.5 or later |
 | Xcode | 15 or later | |
-| Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator | |
+| Tested with | Flutter 3.35.5, 3.38.10, 3.41.9, 3.44.9, 3.47.4 and 3.50.3, each with Swift Package Manager and with CocoaPods, on Xcode 27.1 (simulator builds); run on the iOS 27.0 simulator with Flutter 3.47.4 | |
 
 > [!NOTE]
 > Current release: **1.0.6**. Replace the version in the snippets below with the latest one on the [releases page](https://github.com/Tap-Payments/Checkout-Flutter/tags).
@@ -109,6 +109,26 @@ Then run `pod install --repo-update` in `ios`. With these lines CocoaPods instal
 >   end
 > end
 > ```
+
+### Xcode 27 with Flutter before 3.44
+
+With Xcode 27, Flutter before 3.44 (tested: 3.35.5, 3.38.10 and 3.41.9) stops simulator builds in
+its own `debug_unpack_ios` step, even in an app without plugins:
+
+```
+Binary .../Flutter.framework/Flutter does not contain architectures "arm64 x86_64".
+```
+
+Build the simulator for arm64 only. Add this line to both `ios/Flutter/Debug.xcconfig` and
+`ios/Flutter/Release.xcconfig`:
+
+```
+ARCHS[sdk=iphonesimulator*] = arm64
+```
+
+It changes simulator builds only. `EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64` is not enough with
+Swift Package Manager, where Flutter runs this step before Xcode applies it. Flutter 3.44 and later
+don't need the line.
 
 ### Android
 
