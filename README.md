@@ -27,11 +27,11 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 
 | | iOS | Android |
 |---|---|---|
-| Native SDK | Checkout-IOS **1.0.8** (Swift Package Manager) or **1.0.7** (CocoaPods) | Checkout-Android **1.0.9** |
+| Native SDK | Checkout-IOS **1.0.10** (Swift Package Manager, or CocoaPods with Tap's spec repo) or **1.0.7** (CocoaPods trunk only) | Checkout-Android **1.0.9** |
 | Minimum OS | iOS 15.0 | API 24 (Android 7.0) |
 | Dependency manager | Swift Package Manager or CocoaPods | Gradle (JitPack) |
 | Flutter | 3.29.2 or later, with Swift Package Manager or CocoaPods (the plugin needs Dart 3.7.2, which first shipped with Flutter 3.29.2) | 3.29.2 or later |
-| Xcode | 16.3 or later | |
+| Xcode | 15 or later | |
 | Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator | |
 
 > [!NOTE]
@@ -94,7 +94,7 @@ source 'https://github.com/Tap-Payments/PodSpecs.git'
 source 'https://cdn.cocoapods.org/'
 ```
 
-Then run `pod install --repo-update` in `ios`. With these lines CocoaPods installs Checkout-IOS 1.0.8, as Swift Package Manager does. Without them it installs 1.0.7, the last version on trunk.
+Then run `pod install --repo-update` in `ios`. With these lines CocoaPods installs Checkout-IOS 1.0.10, as Swift Package Manager does. Without them it installs 1.0.7, the last version on trunk.
 
 > [!TIP]
 > On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. Add the deployment target line to the `post_install` hook of your Podfile (as in [`example/cocoapods_example/ios/Podfile`](example/cocoapods_example/ios/Podfile)):
