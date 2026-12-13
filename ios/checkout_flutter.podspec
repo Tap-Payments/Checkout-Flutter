@@ -1,12 +1,12 @@
 #
 # Used when the app builds with CocoaPods. checkout_flutter/Package.swift is the Swift Package
-# Manager equivalent. CocoaPods trunk became read-only in December 2026, so Checkout-IOS 1.0.7 is
-# the last pod; Package.swift takes the newer Checkout-IOS.
+# Manager equivalent. CocoaPods trunk became read-only in December 2026 and stops at Checkout-IOS
+# 1.0.7; newer versions are published to Tap's spec repo (see the Checkout-IOS dependency below).
 # Run `pod lib lint checkout_flutter.podspec` to validate before publishing.
 #
 Pod::Spec.new do |s|
   s.name             = 'checkout_flutter'
-  s.version          = '1.0.5'
+  s.version          = '1.0.6'
   s.summary          = 'Tap Payments checkout for Flutter.'
   s.description      = <<-DESC
 Accept a payment with one or multiple payment methods securely. Powered by Tap Payments.
