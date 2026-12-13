@@ -13,6 +13,7 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 - [How it works](#how-it-works)
 - [Installation](#installation)
   - [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344)
+  - [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md)
 - [Permissions](#permissions)
 - [Quick start](#quick-start)
 - [Callbacks](#callbacks)
@@ -97,18 +98,7 @@ source 'https://cdn.cocoapods.org/'
 Then run `pod install --repo-update` in `ios`. With these lines CocoaPods installs Checkout-IOS 1.0.10, as Swift Package Manager does. Without them it installs 1.0.7, the last version on trunk.
 
 > [!TIP]
-> On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. Add the deployment target line to the `post_install` hook of your Podfile (as in [`example/cocoapods_example/ios/Podfile`](example/cocoapods_example/ios/Podfile)):
->
-> ```ruby
-> post_install do |installer|
->   installer.pods_project.targets.each do |target|
->     flutter_additional_ios_build_settings(target)
->     target.build_configurations.each do |config|
->       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
->     end
->   end
-> end
-> ```
+> On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. See [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md) for the `post_install` lines that fix it.
 
 ### Xcode 27 with Flutter before 3.44
 
@@ -483,7 +473,7 @@ Both apps share the same bundle id, so running one replaces the other on a devic
 
 | Problem | Fix |
 |---|---|
-| CocoaPods build fails on Xcode 27 with an `IPHONEOS_DEPLOYMENT_TARGET` error | Set `platform :ios, '15.0'` and add the `post_install` lines from [iOS with CocoaPods](#ios-with-cocoapods). |
+| CocoaPods build fails on Xcode 27 with an `IPHONEOS_DEPLOYMENT_TARGET` error | Set `platform :ios, '15.0'` and add the `post_install` lines from [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md). |
 | `CocoaPods could not find compatible versions for pod "Checkout-IOS"` | Run `pod repo update`, then `pod install` in `ios/`. |
 | Swift Package Manager is not used, CocoaPods still runs | Turn it on with `flutter config --enable-swift-package-manager` and check that `pubspec.yaml` does not set `enable-swift-package-manager: false` (or, on Flutter 3.32 and earlier, `disable-swift-package-manager: true`). |
 | iOS app quits right at launch; the log says `UIScene life cycle is required for apps built with this SDK` | Apps built with Xcode 27 (iOS 27 SDK) must use scenes. On a Flutter release that ships `FlutterSceneDelegate` (3.41 does), migrate the Runner to it; on older ones such as 3.32, copy `SceneDelegate.swift`, `AppDelegate.swift` and the `UIApplicationSceneManifest` entry of `Info.plist` from [`example/spm_example/ios/Runner`](example/spm_example/ios/Runner). |
