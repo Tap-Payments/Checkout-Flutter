@@ -12,6 +12,7 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 - [Requirements](#requirements)
 - [How it works](#how-it-works)
 - [Installation](#installation)
+  - [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344)
 - [Permissions](#permissions)
 - [Quick start](#quick-start)
 - [Callbacks](#callbacks)
@@ -32,7 +33,6 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 | Dependency manager | Swift Package Manager or CocoaPods | Gradle (JitPack) |
 | Flutter | 3.35.5 or later, with Swift Package Manager or CocoaPods. With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344). Swift Package Manager is on by default from 3.44. | 3.35.5 or later |
 | Xcode | 15 or later | |
-| Tested with | Flutter 3.35.5, 3.38.10, 3.41.9, 3.44.9, 3.47.4 and 3.50.3, each with Swift Package Manager and with CocoaPods, on Xcode 27.1 (simulator builds); run on the iOS 27.0 simulator with Flutter 3.47.4 | |
 
 > [!NOTE]
 > Current release: **1.0.6**. Replace the version in the snippets below with the latest one on the [releases page](https://github.com/Tap-Payments/Checkout-Flutter/tags).
