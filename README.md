@@ -27,7 +27,7 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 
 | | iOS | Android |
 |---|---|---|
-| Native SDK | Checkout-IOS **1.0.10** (Swift Package Manager, or CocoaPods with Tap's spec repo) or **1.0.7** (CocoaPods trunk only) | Checkout-Android **1.0.9** |
+| Native SDK | Checkout-IOS **1.0.10**, with Swift Package Manager or with CocoaPods from Tap's spec repo (see [iOS with CocoaPods](#ios-with-cocoapods)). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.7**. | Checkout-Android **1.0.9** |
 | Minimum OS | iOS 15.0 | API 24 (Android 7.0) |
 | Dependency manager | Swift Package Manager or CocoaPods | Gradle (JitPack) |
 | Flutter | 3.35.5 or later, with Swift Package Manager or CocoaPods. With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344). Swift Package Manager is on by default from 3.44. | 3.35.5 or later |
