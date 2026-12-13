@@ -25,5 +25,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   # Always CocoaPods, even when Swift Package Manager is turned on globally.
-  disable-swift-package-manager: true
+  config:
+    enable-swift-package-manager: false
 

@@ -1,6 +1,7 @@
 #
 # Used when the app builds with CocoaPods. checkout_flutter/Package.swift is the Swift Package
-# Manager equivalent; keep the Checkout-IOS versions in step.
+# Manager equivalent. CocoaPods trunk became read-only in December 2026, so Checkout-IOS 1.0.7 is
+# the last pod; Package.swift takes the newer Checkout-IOS.
 # Run `pod lib lint checkout_flutter.podspec` to validate before publishing.
 #
 Pod::Spec.new do |s|

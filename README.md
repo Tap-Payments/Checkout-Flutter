@@ -27,13 +27,15 @@ The plugin wraps the native SDKs, [Checkout-IOS](https://github.com/Tap-Payments
 
 | | iOS | Android |
 |---|---|---|
-| Native SDK | Checkout-IOS **1.0.7** | Checkout-Android **1.0.9** |
+| Native SDK | Checkout-IOS **1.0.8** (Swift Package Manager) or **1.0.7** (CocoaPods) | Checkout-Android **1.0.9** |
 | Minimum OS | iOS 15.0 | API 24 (Android 7.0) |
 | Dependency manager | Swift Package Manager or CocoaPods | Gradle (JitPack) |
 | Flutter | 3.24 or later for Swift Package Manager; any 3.x with CocoaPods | 3.x |
+| Xcode | 16.3 or later | |
+| Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator | |
 
 > [!NOTE]
-> Current release: **1.0.5**. Replace the version in the snippets below with the latest one on the [releases page](https://github.com/Tap-Payments/Checkout-Flutter/tags).
+> Current release: **1.0.6**. Replace the version in the snippets below with the latest one on the [releases page](https://github.com/Tap-Payments/Checkout-Flutter/tags).
 
 ## How it works
 
@@ -60,7 +62,7 @@ dependencies:
   checkout_flutter:
     git:
       url: https://github.com/Tap-Payments/Checkout-Flutter.git
-      ref: 1.0.5
+      ref: 1.0.6
 ```
 
 ```bash
@@ -79,11 +81,13 @@ Then build or run as usual. Flutter adds the packages to your Xcode project on t
 
 ### iOS with CocoaPods
 
-If Swift Package Manager is off (or you opt a project out with `disable-swift-package-manager: true` under `flutter:` in `pubspec.yaml`), Flutter uses CocoaPods. Set the platform in `ios/Podfile`:
+If Swift Package Manager is off (or you opt a project out in `pubspec.yaml` with `enable-swift-package-manager: false` under `flutter:` → `config:`; Flutter 3.32 and earlier use `disable-swift-package-manager: true` under `flutter:` instead), Flutter uses CocoaPods. Set the platform in `ios/Podfile`:
 
 ```ruby
 platform :ios, '15.0'
 ```
+
+CocoaPods installs Checkout-IOS 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026. Swift Package Manager gets Checkout-IOS 1.0.8.
 
 > [!TIP]
 > On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. Add the deployment target line to the `post_install` hook of your Podfile (as in [`example/cocoapods_example/ios/Podfile`](example/cocoapods_example/ios/Podfile)):
@@ -373,7 +377,7 @@ Two apps live in [`example`](example). They run the same Dart code (the [`exampl
 | App | iOS integration |
 |---|---|
 | [`example/spm_example`](example/spm_example) | Swift Package Manager |
-| [`example/cocoapods_example`](example/cocoapods_example) | CocoaPods (`disable-swift-package-manager: true` in its `pubspec.yaml`) |
+| [`example/cocoapods_example`](example/cocoapods_example) | CocoaPods (`enable-swift-package-manager: false` under `flutter:` → `config:` in its `pubspec.yaml`) |
 
 On Android both use Gradle and behave the same.
 
@@ -454,7 +458,7 @@ Both apps share the same bundle id, so running one replaces the other on a devic
 |---|---|
 | CocoaPods build fails on Xcode 27 with an `IPHONEOS_DEPLOYMENT_TARGET` error | Set `platform :ios, '15.0'` and add the `post_install` lines from [iOS with CocoaPods](#ios-with-cocoapods). |
 | `CocoaPods could not find compatible versions for pod "Checkout-IOS"` | Run `pod repo update`, then `pod install` in `ios/`. |
-| Swift Package Manager is not used, CocoaPods still runs | Turn it on with `flutter config --enable-swift-package-manager` and check that `pubspec.yaml` does not set `disable-swift-package-manager: true`. |
+| Swift Package Manager is not used, CocoaPods still runs | Turn it on with `flutter config --enable-swift-package-manager` and check that `pubspec.yaml` does not set `enable-swift-package-manager: false` (or, on Flutter 3.32 and earlier, `disable-swift-package-manager: true`). |
 | iOS app quits right at launch; the log says `UIScene life cycle is required for apps built with this SDK` | Apps built with Xcode 27 (iOS 27 SDK) must use scenes. On a Flutter release that ships `FlutterSceneDelegate` (3.41 does), migrate the Runner to it; on older ones such as 3.32, copy `SceneDelegate.swift`, `AppDelegate.swift` and the `UIApplicationSceneManifest` entry of `Info.plist` from [`example/spm_example/ios/Runner`](example/spm_example/ios/Runner). |
 | App crashes when tapping the card scanner (iOS) | Add `NSCameraUsageDescription` to `Info.plist`. |
 | Camera permission denied | iOS: the checkout closes and `onError` fires with `{"error":"The user didn't approve accessing the camera."}`. Android: the scanner cannot open. Ask the user to allow the camera in the system settings. |
