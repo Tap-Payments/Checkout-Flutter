@@ -1,4 +1,4 @@
-## 1.0.6 (unreleased)
+## 1.0.6 (2026-12-13)
 
 * Requires Flutter 3.35.5 or later, with CocoaPods or Swift Package Manager. With Xcode 27, Flutter before 3.44 needs `ARCHS[sdk=iphonesimulator*] = arm64` in `ios/Flutter/Debug.xcconfig` and `Release.xcconfig` for simulator builds (a Flutter bug that also hits apps without plugins); see the README.
 * iOS, Swift Package Manager: Checkout-IOS 1.0.10, which requires iOS 15 throughout and pins TapCardScannerWebWrapper-iOS 0.0.11. This fixes Xcode's "Target Integrity" error (`requires minimum platform version 15.0`) when archiving.
