@@ -1,3 +1,7 @@
+# Checkout-IOS 1.0.8 and later are published to Tap's spec repo (CocoaPods trunk is read-only).
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+
 # Checkout-IOS needs iOS 15.0 with CocoaPods.
 platform :ios, '15.0'
 
