@@ -13,7 +13,7 @@ let package = Package(
         .library(name: "checkout-flutter", targets: ["checkout_flutter"])
     ],
     dependencies: [
-        .package(url: "https://github.com/Tap-Payments/Checkout-IOS.git", exact: "1.0.8")
+        .package(url: "https://github.com/Tap-Payments/Checkout-IOS.git", exact: "1.0.10")
     ],
     targets: [
         .target(
